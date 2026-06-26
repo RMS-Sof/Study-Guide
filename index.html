@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPPU IT Study Strategy | 2024 Pattern</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-mid: #1E293B;
+    --navy-light: #334155;
+    --blue: #3B82F6;
+    --blue-light: #60A5FA;
+    --blue-glow: rgba(59,130,246,0.15);
+    --emerald: #10B981;
+    --emerald-glow: rgba(16,185,129,0.15);
+    --amber: #F59E0B;
+    --amber-glow: rgba(245,158,11,0.15);
+    --violet: #8B5CF6;
+    --violet-glow: rgba(139,92,246,0.15);
+    --rose: #F43F5E;
+    --rose-glow: rgba(244,63,94,0.12);
+    --slate: #64748B;
+    --text: #F8FAFC;
+    --text-dim: #94A3B8;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0F172A 0%, #1a2540 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--blue);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--blue);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+
+  .header-badge {
+    background: var(--blue-glow);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    color: var(--blue-light);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── LAYOUT ── */
+  .app {
+    display: flex;
+    min-height: calc(100vh - 64px);
+  }
+
+  /* ── SIDEBAR ── */
+  aside {
+    width: 280px;
+    min-width: 280px;
+    background: var(--navy-mid);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  aside::-webkit-scrollbar { width: 4px; }
+  aside::-webkit-scrollbar-track { background: transparent; }
+  aside::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 4px; }
+
+  .sidebar-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--slate);
+    text-transform: uppercase;
+    padding: 0 20px 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 20px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    position: relative;
+  }
+
+  .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+
+  .nav-item.active {
+    border-left-color: var(--blue);
+    background: var(--blue-glow);
+    color: var(--text);
+  }
+
+  .nav-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .nav-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 20px;
+  }
+
+  .sem-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 20px 16px;
+  }
+
+  .sem-tab {
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    background: transparent;
+    transition: all 0.2s;
+  }
+
+  .sem-tab:hover { border-color: var(--blue); color: var(--blue-light); }
+  .sem-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    padding: 32px;
+    overflow-y: auto;
+    max-width: 1000px;
+  }
+
+  /* ── HERO BANNER ── */
+  .hero-banner {
+    background: linear-gradient(135deg, #1E3A5F 0%, #1a2a4a 40%, #1E2A1E 100%);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-banner h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .hero-banner h1 span { color: var(--blue-light); }
+  .hero-banner p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; max-width: 600px; }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-tag {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-dim);
+  }
+
+  /* ── SUBJECT TYPE CARDS ── */
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .type-card {
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--navy-mid);
+    transition: all 0.25s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .type-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .type-card:hover::before, .type-card.active::before { opacity: 1; }
+
+  .type-card.blue::before { background: var(--blue-glow); }
+  .type-card.emerald::before { background: var(--emerald-glow); }
+  .type-card.amber::before { background: var(--amber-glow); }
+  .type-card.violet::before { background: var(--violet-glow); }
+  .type-card.rose::before { background: var(--rose-glow); }
+
+  .type-card.active.blue { border-color: rgba(59,130,246,0.5); }
+  .type-card.active.emerald { border-color: rgba(16,185,129,0.5); }
+  .type-card.active.amber { border-color: rgba(245,158,11,0.5); }
+  .type-card.active.violet { border-color: rgba(139,92,246,0.5); }
+  .type-card.active.rose { border-color: rgba(244,63,94,0.5); }
+
+  .type-card-icon { font-size: 2rem; margin-bottom: 8px; position: relative; z-index: 1; }
+  .type-card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    position: relative; z-index: 1;
+  }
+  .type-card-sub { font-size: 0.72rem; color: var(--text-dim); position: relative; z-index: 1; }
+
+  /* ── STRATEGY CONTENT ── */
+  .strategy-panel {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    animation: fadeSlide 0.3s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .strategy-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .strategy-header-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  .strategy-header-icon.blue { background: var(--blue-glow); border: 1px solid rgba(59,130,246,0.3); }
+  .strategy-header-icon.emerald { background: var(--emerald-glow); border: 1px solid rgba(16,185,129,0.3); }
+  .strategy-header-icon.amber { background: var(--amber-glow); border: 1px solid rgba(245,158,11,0.3); }
+  .strategy-header-icon.violet { background: var(--violet-glow); border: 1px solid rgba(139,92,246,0.3); }
+  .strategy-header-icon.rose { background: var(--rose-glow); border: 1px solid rgba(244,63,94,0.3); }
+
+  .strategy-header-text h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .strategy-header-text p { color: var(--text-dim); font-size: 0.85rem; line-height: 1.5; }
+
+  .strategy-body { padding: 28px; }
+
+  .section-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── TACTIC CARDS ── */
+  .tactic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .tactic {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .tactic:hover { border-color: rgba(255,255,255,0.12); }
+
+  .tactic-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tactic-label.blue { color: var(--blue-light); }
+  .tactic-label.emerald { color: var(--emerald); }
+  .tactic-label.amber { color: var(--amber); }
+  .tactic-label.violet { color: #A78BFA; }
+  .tactic-label.rose { color: #FB7185; }
+
+  .tactic h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .tactic p { font-size: 0.82rem; color: var(--text-dim); line-height: 1.6; }
+
+  /* ── WEEKLY PLAN ── */
+  .week-plan {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .day-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+
+  .day-name {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .day-tasks { display: flex; flex-direction: column; gap: 4px; }
+
+  .day-task {
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 0.65rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+  }
+
+  .day-task.blue { background: var(--blue-glow); color: var(--blue-light); }
+  .day-task.emerald { background: var(--emerald-glow); color: var(--emerald); }
+  .day-task.amber { background: var(--amber-glow); color: var(--amber); }
+  .day-task.violet { background: var(--violet-glow); color: #A78BFA; }
+
+  /* ── CHECKLIST ── */
+  .checklist { margin-bottom: 28px; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .check-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--slate);
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .check-box.checked { background: var(--emerald); border-color: var(--emerald); }
+  .check-box.checked::after { content: '✓'; font-size: 0.65rem; color: #fff; font-weight: 700; }
+
+  .check-item p { color: var(--text-dim); line-height: 1.5; }
+  .check-item strong { color: var(--text); display: block; margin-bottom: 2px; font-size: 0.87rem; }
+
+  /* ── SCORE FORMULA ── */
+  .score-formula {
+    background: rgba(59,130,246,0.05);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+
+  .formula-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--blue-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .formula-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .formula-pill {
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .formula-pill.blue { background: var(--blue-glow); color: var(--blue-light); border: 1px solid rgba(59,130,246,0.3); }
+  .formula-pill.emerald { background: var(--emerald-glow); color: var(--emerald); border: 1px solid rgba(16,185,129,0.3); }
+  .formula-pill.amber { background: var(--amber-glow); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+
+  .formula-op { color: var(--slate); font-size: 1rem; font-weight: 700; }
+  .formula-note { font-size: 0.78rem; color: var(--text-dim); line-height: 1.5; }
+
+  /* ── RESOURCES ── */
+  .resource-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .resource {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .resource-icon { font-size: 1.2rem; flex-shrink: 0; }
+  .resource h5 { font-size: 0.85rem; font-weight: 600; margin-bottom: 2px; }
+  .resource p { font-size: 0.75rem; color: var(--text-dim); line-height: 1.4; }
+
+  /* ── PROGRESS BAR ── */
+  .exam-timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .timeline-block {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .timeline-block h5 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .timeline-block p { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 10px; line-height: 1.4; }
+
+  .progress-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.8s ease;
+  }
+
+  .progress-fill.blue { background: var(--blue); }
+  .progress-fill.emerald { background: var(--emerald); }
+  .progress-fill.amber { background: var(--amber); }
+  .progress-fill.violet { background: var(--violet); }
+  .progress-fill.rose { background: var(--rose); }
+
+  .timeline-pct {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  /* ── ALERT BOX ── */
+  .alert-box {
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .alert-box.blue { background: var(--blue-glow); border: 1px solid rgba(59,130,246,0.25); color: var(--blue-light); }
+  .alert-box.amber { background: var(--amber-glow); border: 1px solid rgba(245,158,11,0.25); color: var(--amber); }
+  .alert-box.emerald { background: var(--emerald-glow); border: 1px solid rgba(16,185,129,0.25); color: var(--emerald); }
+  .alert-box.rose { background: var(--rose-glow); border: 1px solid rgba(244,63,94,0.25); color: #FB7185; }
+
+  .alert-box .alert-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-box .alert-text { color: var(--text); font-size: 0.82rem; }
+  .alert-box .alert-text strong { color: inherit; }
+
+  /* ── SPPU MARKS TABLE ── */
+  .marks-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.82rem; }
+  .marks-table th { background: rgba(59,130,246,0.1); color: var(--blue-light); font-weight: 600; padding: 10px 14px; text-align: left; border-bottom: 1px solid rgba(59,130,246,0.2); }
+  .marks-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--text-dim); }
+  .marks-table tr:last-child td { border-bottom: none; }
+  .marks-table td:first-child { color: var(--text); font-weight: 500; }
+  .marks-table .highlight td { background: rgba(255,255,255,0.025); }
+
+  /* ── TABS ── */
+  .tab-row {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+    overflow-x: auto;
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    padding: 9px 16px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--blue-light); border-bottom-color: var(--blue); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeSlide 0.25s ease; }
+
+  /* ── HIDDEN PANELS ── */
+  .strategy-panel { display: none; }
+  .strategy-panel.active { display: block; }
+
+  /* ── OVERVIEW ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .overview-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .overview-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .overview-num.blue { color: var(--blue-light); }
+  .overview-num.emerald { color: var(--emerald); }
+  .overview-num.amber { color: var(--amber); }
+  .overview-num.violet { color: #A78BFA; }
+
+  .overview-label { font-size: 0.75rem; color: var(--text-dim); }
+
+  /* ── TOOLTIP ── */
+  .tip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--amber);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 768px) {
+    aside { display: none; }
+    main { padding: 16px; }
+    .week-plan { grid-template-columns: repeat(4, 1fr); }
+    .hero-banner h1 { font-size: 1.3rem; }
+    header { padding: 0 16px; }
+    .header-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    IT Study Guide | Designed by Prof. Rahul M. Samant | HOD-IT, NBNSTIC.
+    </div>
+  <div class="header-badge">NEP 2024 Pattern · SE to BE</div>
+</header>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside>
+  <div class="sidebar-label">Subject Type</div>
+
+  <div class="nav-item active" data-cat="overview" onclick="showCategory('overview', this)">
+    <div class="nav-icon" style="background:rgba(59,130,246,0.1)">🏠</div>
+    <span>Overview</span>
+  </div>
+
+  <div class="nav-item" data-cat="technical" onclick="showCategory('technical', this)">
+    <div class="nav-icon" style="background:rgba(59,130,246,0.1)">💻</div>
+    <span>Technical Subjects</span>
+  </div>
+
+  <div class="nav-item" data-cat="lab" onclick="showCategory('lab', this)">
+    <div class="nav-icon" style="background:rgba(16,185,129,0.1)">🧪</div>
+    <span>Lab / Practical</span>
+  </div>
+
+  <div class="nav-item" data-cat="project" onclick="showCategory('project', this)">
+    <div class="nav-icon" style="background:rgba(245,158,11,0.1)">🚀</div>
+    <span>Mini-Project & Project</span>
+  </div>
+
+  <div class="nav-item" data-cat="seminar" onclick="showCategory('seminar', this)">
+    <div class="nav-icon" style="background:rgba(139,92,246,0.1)">🎤</div>
+    <span>Research Seminar</span>
+  </div>
+
+  <div class="nav-item" data-cat="internship" onclick="showCategory('internship', this)">
+    <div class="nav-icon" style="background:rgba(244,63,94,0.1)">🏢</div>
+    <span>Internship</span>
+  </div>
+
+  <div class="nav-divider"></div>
+  <div class="sidebar-label">NEP 2020 Subjects</div>
+
+  <div class="nav-item" onclick="showCategory('moe', this)">
+    <div class="nav-icon" style="background:rgba(245,158,11,0.1)">📊</div>
+    <span>Management & Economics</span>
+  </div>
+
+  <div class="nav-item" onclick="showCategory('environment', this)">
+    <div class="nav-icon" style="background:rgba(16,185,129,0.1)">🌿</div>
+    <span>Environment & Society</span>
+  </div>
+
+  <div class="nav-divider"></div>
+  <div class="sidebar-label">Filter by Semester</div>
+
+  <div class="sem-tabs">
+    <div class="sem-tab active" onclick="filterSem(this,'all')">All</div>
+    <div class="sem-tab" onclick="filterSem(this,'3')">SE I</div>
+    <div class="sem-tab" onclick="filterSem(this,'4')">SE II</div>
+    <div class="sem-tab" onclick="filterSem(this,'5')">TE I</div>
+    <div class="sem-tab" onclick="filterSem(this,'6')">TE II</div>
+    <div class="sem-tab" onclick="filterSem(this,'7')">BE I</div>
+    <div class="sem-tab" onclick="filterSem(this,'8')">BE II</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+<!-- ═══════════════════ OVERVIEW ═══════════════════ -->
+<div id="panel-overview" class="strategy-panel active">
+  <div class="hero-banner">
+    <h1>Your Complete <span>SPPU IT Study Strategy</span> Hub</h1>
+    <p>Structured guidance for every subject type in the 2024 Pattern — from core CS theory to NEP 2020 management courses. Select a subject type from the sidebar to get tailored strategies.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">📅 2024 Pattern</span>
+      <span class="hero-tag">🎯 SE · TE · BE</span>
+      <span class="hero-tag">🏫 SPPU Affiliated</span>
+      <span class="hero-tag">📋 NEP 2020 Aligned</span>
+      <span class="hero-tag">⭐ NAAC / NBA Ready</span>
+    </div>
+  </div>
+
+  <div class="type-grid">
+    <div class="type-card blue" onclick="showCategory('technical', document.querySelector('.nav-item[data-cat=technical]'))">
+      <div class="type-card-icon">💻</div>
+      <div class="type-card-title">Technical Core</div>
+      <div class="type-card-sub">DS, OS, CN, DBMS, AI…</div>
+    </div>
+    <div class="type-card emerald" onclick="showCategory('lab', document.querySelector('.nav-item[data-cat=lab]'))">
+      <div class="type-card-icon">🧪</div>
+      <div class="type-card-title">Lab & Practical</div>
+      <div class="type-card-sub">Coding, hands-on, viva</div>
+    </div>
+    <div class="type-card amber" onclick="showCategory('project', document.querySelector('.nav-item[data-cat=project]'))">
+      <div class="type-card-icon">🚀</div>
+      <div class="type-card-title">Project Work</div>
+      <div class="type-card-sub">Mini & Major project</div>
+    </div>
+    <div class="type-card violet" onclick="showCategory('seminar', document.querySelector('.nav-item[data-cat=seminar]'))">
+      <div class="type-card-icon">🎤</div>
+      <div class="type-card-title">Research Seminar</div>
+      <div class="type-card-sub">Literature, presentation</div>
+    </div>
+    <div class="type-card rose" onclick="showCategory('internship', document.querySelector('.nav-item[data-cat=internship]'))">
+      <div class="type-card-icon">🏢</div>
+      <div class="type-card-title">Internship</div>
+      <div class="type-card-sub">Industry + report</div>
+    </div>
+  </div>
+
+  <div class="section-heading">SPPU Marks Distribution at a Glance</div>
+  <table class="marks-table">
+    <thead>
+      <tr><th>Subject Type</th><th>ISE (Internal)</th><th>ESE (External)</th><th>Total</th><th>Key Focus Area</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Theory (Technical)</td><td>30 marks</td><td>70 marks</td><td>100</td><td>Unit tests + End-sem</td></tr>
+      <tr class="highlight"><td>Practical / Lab</td><td>25 marks</td><td>25 marks</td><td>50</td><td>Journal + Viva</td></tr>
+      <tr><td>Mini-Project</td><td>25 marks</td><td>25 marks</td><td>50</td><td>Demo + Report</td></tr>
+      <tr class="highlight"><td>Major Project (BE)</td><td>50 marks</td><td>100 marks</td><td>150</td><td>Stage reviews + Defense</td></tr>
+      <tr><td>Research Seminar</td><td>25 marks</td><td>25 marks</td><td>50</td><td>Lit survey + Presentation</td></tr>
+      <tr class="highlight"><td>Internship</td><td>—</td><td>50 marks</td><td>50</td><td>Report + Certificate</td></tr>
+      <tr><td>NEP Subjects (MOE/Env)</td><td>30 marks</td><td>70 marks</td><td>100</td><td>Case studies + Theory</td></tr>
+    </tbody>
+  </table>
+
+  <div class="overview-grid">
+    <div class="overview-card">
+      <div class="overview-num blue">6</div>
+      <div class="overview-label">Semesters (SE→BE)</div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-num emerald">5</div>
+      <div class="overview-label">Subject Types</div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-num amber">8.5+</div>
+      <div class="overview-label">Target SGPA</div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-num violet">NEP</div>
+      <div class="overview-label">2020 Integrated</div>
+    </div>
+  </div>
+
+  <div class="alert-box blue">
+    <span class="alert-icon">💡</span>
+    <span class="alert-text"><strong>Pro Tip:</strong> SPPU's 2024 pattern has shifted toward outcome-based education. Every subject has defined Course Outcomes (COs) mapped to Programme Outcomes (POs). Always study with those COs in mind — examiners set questions to test COs directly.</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ TECHNICAL ═══════════════════ -->
+<div id="panel-technical" class="strategy-panel">
+    <div class="strategy-header">
+      <div class="strategy-header-icon blue">💻</div>
+      <div class="strategy-header-text">
+        <h2>Technical Core Subjects</h2>
+        <p>DS, Algorithms, DBMS, OS, CN, ML, AI, Web Tech, Compiler Design, TOC and all CS/IT theory subjects across SE to BE semesters.</p>
+      </div>
+    </div>
+    <div class="strategy-body">
+
+      <div class="tip-badge">⚡ 70 marks ESE · 30 marks ISE</div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab(this, 'tech-study')">📚 Study Strategy</button>
+        <button class="tab-btn" onclick="switchTab(this, 'tech-week')">📅 Weekly Plan</button>
+        <button class="tab-btn" onclick="switchTab(this, 'tech-exam')">📝 Exam Prep</button>
+        <button class="tab-btn" onclick="switchTab(this, 'tech-resources')">🔗 Resources</button>
+      </div>
+
+      <div id="tech-study" class="tab-content active">
+        <div class="section-heading">Core Study Tactics</div>
+        <div class="tactic-grid">
+          <div class="tactic">
+            <div class="tactic-label blue">📖 Concept First</div>
+            <h4>Understand Before Memorise</h4>
+            <p>For every unit, read the "why" before the "what". Use diagrams and flowcharts to map relationships between concepts — SPPU questions often test application, not recall.</p>
+          </div>
+          <div class="tactic">
+            <div class="tactic-label blue">🗂️ Unit-Wise Notes</div>
+            <h4>Build Unit Summary Cards</h4>
+            <p>After each unit, write a 1-page summary with: key definitions, one diagram, and 3 likely exam questions. Stack these for rapid revision before ESE.</p>
+          </div>
+          <div class="tactic">
+            <div class="tactic-label blue">🔁 Spaced Repetition</div>
+            <h4>Revisit at 1-3-7 Days</h4>
+            <p>After studying a unit, review brief notes after 1 day, 3 days, and 7 days. This dramatically boosts long-term retention for dense subjects like TOC or DBMS.</p>
+          </div>
+          <div class="tactic">
+            <div class="tactic-label blue">📐 Diagram Practice</div>
+            <h4>Draw Every Diagram 5×</h4>
+            <p>For subjects with diagrams (OS scheduling, ER diagrams, network topologies), practice drawing from memory. SPPU awards separate marks for neat, labelled diagrams.</p>
+          </div>
+          <div class="tactic">
+            <div class="tactic-label blue">🔢 Problem Solving</div>
+            <h4>Numerical Questions Daily</h4>
+            <p>DS (complexity), DBMS (SQL queries, normalization), CN (subnetting), Algorithms (recurrences) — solve at least 2 numerical problems per day from PYQs.</p>
+          </div>
+          <div class="tactic">
+            <div class="tactic-label blue">📋 CO Mapping</div>
+            <h4>Map Topics to Course Outcomes</h4>
+            <p>Check the syllabus for CO statements. Each 5-mark or 10-mark ESE question maps to a CO. Study high-weightage COs first — they appear in every exam.</p>
+          </div>
+        </div>
+
+        <div class="section-heading">ISE Marks Strategy (30 Marks)</div>
+        <div class="score-formula">
+          <div class="formula-title">📊 How Internal 30 Marks Are Scored</div>
+          <div class="formula-row">
+            <span class="formula-pill blue">Unit Test 1 (20 marks)</span>
+            <span class="formula-op">+</span>
+            <span class="formula-pill blue">Unit Test 2 (20 marks)</span>
+            <span class="formula-op">→</span>
+            <span class="formula-pill emerald">Best 20 out of 40</span>
+          </div>
+          <div class="formula-row">
+            <span class="formula-pill amber">Attendance (5 marks)</span>
+            <span class="formula-op">+</span>
+            <span class="formula-pill amber">Assignment / Micro-project (5 marks)</span>
+          </div>
+          <p class="formula-note">💡 Score 18+/20 in both unit tests. Never miss Assignment submission. Maintain ≥85% attendance to secure full 5 attendance marks — this is "free marks" that most students miss.</p>
+        </div>
+
+        <div class="section-heading">Checklist Before Each Unit Test</div>
+        <div class="checklist">
+          <div class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div><strong>Read entire unit at least once (skimming counts)</strong><p>Cover all topics even lightly — SPPU sometimes asks from "unexpected" corners of the syllabus.</p></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div><strong>Solve 5+ previous year questions (PYQs) for this unit</strong><p>SPPU repeats question patterns. PYQs from 2019–2024 are your best predictor.</p></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div><strong>Practice all diagrams without reference</strong><p>Cover your notes and redraw each diagram. If you can't — study it more.</p></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div><strong>Write out definitions in your own words</strong><p>Examiners can spot copy-paste answers. Your own words with correct technical terms scores better.</p></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box" onclick="toggleCheck(this)"></div>
+            <div><strong>Attempt one full answer with time constraint</strong><p>Practice writing a 10-mark answer in 15 minutes. This prepares you for ESE timing.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tech-week" class="tab-content">
+        <div class="section-heading">Sample Weekly Study Schedule (Technical Subject)</div>
+        <div class="week-plan">
+          <div class="day-box">
+            <div class="day-name">MON</div>
+            <div class="day-tasks">
+              <div class="day-task blue">Read theory</div>
+              <div class="day-task blue">Unit notes</div>
+            </div>
+          </div>
+          <div class="day-box">
+            <div class="day-name">TUE</div>
+            <div class="day-tasks">
+              <div class="day-task emerald">Diagrams ×3</div>
+              <div class="day-task blue">PYQ ×2</div>
+            </div>
+          </div>
+          <div class="day-box">
+            <div class="day-name">WED</div>
+            <div class="day-tasks">
+              <div class="day-task amber">Numericals</div>
+              <div class="day-task blue">Revise Mon</div>
+            </div>
+          </div>
+          <div class="day-box">
+            <div class="day-name">THU</div>
+            <div class="day-tasks">
+              <div class="day-task blue">Next unit</div>
+              <div class="day-task emerald">PYQ solve</div>
+            </div>
+          </div>
+          <div class="day-box">
+            <div class="day-name">FRI</div>
+            <div class="day-tasks">
+              <div class="day-task emerald">Diagrams</div>
+              <div class="day-task amber">Assignment</div>
+            </div>
+          </div>
+          <div class="day-box">
+            <div class="day-name">SAT</div>
+            <div class="day-tasks">
+              <div class="day-task violet">Mock test</div>
+              <div class="day-task blue">Review gaps</div>
+            </div>
+          </div>
+          <div class="day-box">
+            <div class="day-name">SUN</div>
+            <div class="day-tasks">
+              <div class="day-task amber">Revision</div>
+              <div class="day-task emerald">Rest / Plan</div>
+            </div>
+          </div>
+        </div>
+        <div class="alert-box emerald">
+          <span class="alert-icon">✅</span>
+          <span class="alert-text"><strong>Study in 2-hour blocks</strong> with 15-min breaks. Use the Pomodoro technique: 50 min study → 10 min break. Avoid 5+ hour single sittings — your recall drops sharply after 3 hours.</span>
+        </div>
+      </div>
+
+      <div id="tech-exam" class="tab-content">
+        <div class="section-heading">ESE (Semester End) Exam Strategy</div>
+        <div class="exam-timeline">
+          <div class="timeline-block">
+            <h5>4 Weeks Before ESE</h5>
+            <p>Complete syllabus reading. Identify weak units. Create unit-summary cards for all 6 units.</p>
+            <div class="progress-bar"><div class="progress-fill blue" style="width:25%"></div></div>
+            <div class="timeline-pct">Coverage: 25%</div>
+          </div>
+          <div class="timeline-block">
+            <h5>3 Weeks Before ESE</h5>
+            <p>Solve 15+ PYQs. Practice diagrams from memory. Focus on 10-mark answer writing.</p>
+            <div class="progress-bar"><div class="progress-fill blue" style="width:55%"></div></div>
+            <div class="timeline-pct">Coverage: 55%</div>
+          </div>
+          <div class="timeline-block">
+            <h5>2 Weeks Before ESE</h5>
+            <p>Deep revision of weak areas. Solve one full mock paper under 3-hr time limit.</p>
+            <div class="progress-bar"><div class="progress-fill blue" style="width:80%"></div></div>
+            <div class="timeline-pct">Coverage: 80%</div>
+          </div>
+          <div class="timeline-block">
+            <h5>1 Week Before ESE</h5>
+            <p>Only revision. Summary cards. No new topics. Sleep well. Light revision on exam eve.</p>
+            <div class="progress-bar"><div class="progress-fill emerald" style="width:100%"></div></div>
+            <div class="timeline-pct">Coverage: 100%</div>
+          </div>
+        </div>
+        <div class="alert-box amber">
+          <span class="alert-icon">⚠️</span>
+          <span class="alert-text"><strong>SPPU Answer Writing Tip:</strong> Each 10-mark answer should have — brief intro (2 lines), main content with diagram/table, and a 2-line conclusion. Use headings/subheadings. Examiners spend ~2 minutes per answer — make it scan-friendly.</span>
+        </div>
+      </div>
+
+      <div id="tech-resources" class="tab-content">
+        <div class="section-heading">Recommended Resources</div>
+        <div class="resource-list">
+          <div class="resource">
+            <div class="resource-icon">📺</div>
+            <div><h5>NPTEL Lectures</h5><p>IIT-level theory for DS, Algorithms, CN, OS — free and aligned to university syllabus.</p></div>
+          </div>
+          <div class="resource">
+            <div class="resource-icon">📗</div>
+            <div><h5>GeeksforGeeks</h5><p>Best for quick topic revision, visualizations, and coding examples for CS subjects.</p></div>
+          </div>
+          <div class="resource">
+            <div class="resource-icon">📄</div>
+            <div><h5>SPPU Question Papers</h5><p>Download from pune.digitaluniversity.ac.in — solve last 5 years per subject.</p></div>
+          </div>
+          <div class="resource">
+            <div class="resource-icon">🃏</div>
+            <div><h5>Anki Flashcards</h5><p>Create digital flashcards for definitions, formulae, and complexity values.</p></div>
+          </div>
+          <div class="resource">
+            <div class="resource-icon">🤝</div>
+            <div><h5>Study Groups</h5><p>3-4 member peer groups for explaining concepts to each other — teaching = 90% retention.</p></div>
+          </div>
+          <div class="resource">
+            <div class="resource-icon">📱</div>
+            <div><h5>Unacademy / YouTube</h5><p>For visual learners — search subject name + "SPPU" or "Mumbai University" (same syllabus base).</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+</div>
+
+<!-- ═══════════════════ LAB ═══════════════════ -->
+<div id="panel-lab" class="strategy-panel">
+  <div class="strategy-header">
+    <div class="strategy-header-icon emerald">🧪</div>
+    <div class="strategy-header-text">
+      <h2>Lab & Practical Subjects</h2>
+      <p>Programming labs, network simulation, DBMS practicals, ML/AI lab, Cloud lab — all skill-based assessments with viva.</p>
+    </div>
+  </div>
+  <div class="strategy-body">
+    <div class="tip-badge">⚡ 25 marks Internal · 25 marks ESE Viva</div>
+
+    <div class="section-heading">Lab Mastery Strategy</div>
+    <div class="tactic-grid">
+      <div class="tactic">
+        <div class="tactic-label emerald">💾 Code First</div>
+        <h4>Write Code Before Copying</h4>
+        <p>Always attempt to write the program yourself before referring to the solution. Even a broken first attempt builds muscle memory. Labs assess understanding, not copying speed.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label emerald">📓 Journal Completion</div>
+        <h4>Complete Journal Each Week</h4>
+        <p>Don't let journal assignments pile up. Complete each experiment's journal entry in the same week. Include: aim, theory (brief), algorithm, code, output screenshots, and conclusion.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label emerald">🗣️ Viva Preparation</div>
+        <h4>Answer Viva Questions Aloud</h4>
+        <p>Prepare 5–7 Q&A for each practical. Practice saying answers aloud — viva is oral, and reading vs speaking are very different skills. Include "why did you use X instead of Y" questions.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label emerald">🔬 Experiment Extension</div>
+        <h4>Modify & Extend Each Program</h4>
+        <p>After completing the given task, make one extension (change input, add error handling, add a feature). This earns full viva marks and deepens your understanding dramatically.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label emerald">📊 Output Documentation</div>
+        <h4>Document All Edge Cases</h4>
+        <p>Show multiple test cases in your output — at least 3 varied inputs. Include one edge/invalid input case. This shows depth and earns bonus appreciation from examiners.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label emerald">🔄 Peer Code Review</div>
+        <h4>Review a Classmate's Code</h4>
+        <p>Explaining why your code works to a peer solidifies understanding better than any tutorial. Pair programming on complex labs (like ML/AI) is highly effective.</p>
+      </div>
+    </div>
+
+    <div class="section-heading">Internal Lab Assessment (25 Marks)</div>
+    <div class="score-formula">
+      <div class="formula-title">📊 Typical Lab Internal Breakdown</div>
+      <div class="formula-row">
+        <span class="formula-pill emerald">Continuous Assessment (~10)</span>
+        <span class="formula-op">+</span>
+        <span class="formula-pill emerald">Journal (~8)</span>
+        <span class="formula-op">+</span>
+        <span class="formula-pill amber">Attendance/Conduct (~7)</span>
+      </div>
+      <p class="formula-note">💡 A neat, complete journal with proper outputs is the single biggest factor for internal lab marks. Update it every session — never leave it for the last week.</p>
+    </div>
+
+    <div class="section-heading">Day-of-Viva Checklist</div>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div><strong>Revise aim and theory for each experiment</strong><p>"What is the objective of this program?" is the most common opening viva question.</p></div>
+      </div>
+      <div class="check-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div><strong>Know the algorithm / logic of your code</strong><p>Be able to trace through your code line by line and explain each section's purpose.</p></div>
+      </div>
+      <div class="check-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div><strong>Prepare for "change the program" questions</strong><p>Examiners may ask you to modify your code on the spot. Practice common modifications beforehand.</p></div>
+      </div>
+      <div class="check-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div><strong>Know complexity and limitations of your solution</strong><p>"What is the time complexity?" and "What are the limitations?" are standard viva questions.</p></div>
+      </div>
+      <div class="check-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div><strong>Journal is complete, neat, and signed</strong><p>Incomplete journal = marks deducted. Get faculty signature after each session.</p></div>
+      </div>
+    </div>
+
+    <div class="alert-box emerald">
+      <span class="alert-icon">🚀</span>
+      <span class="alert-text"><strong>Skill Tip:</strong> Competitive coding on LeetCode / HackerRank for 30 minutes daily builds the problem-solving speed needed to excel in programming labs and also directly helps in campus placements.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PROJECT ═══════════════════ -->
+<div id="panel-project" class="strategy-panel">
+  <div class="strategy-header">
+    <div class="strategy-header-icon amber">🚀</div>
+    <div class="strategy-header-text">
+      <h2>Mini-Project & Major Project</h2>
+      <p>SE/TE Mini-Projects and BE Major Project — from ideation to demo, report writing to presentation. The ultimate skill-building opportunity.</p>
+    </div>
+  </div>
+  <div class="strategy-body">
+    <div class="tip-badge">⚡ 25+25 (Mini) · 50+100 (Major)</div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="switchTab(this,'proj-mini')">🛠️ Mini-Project</button>
+      <button class="tab-btn" onclick="switchTab(this,'proj-major')">🏗️ Major Project (BE)</button>
+      <button class="tab-btn" onclick="switchTab(this,'proj-report')">📄 Report Writing</button>
+    </div>
+
+    <div id="proj-mini" class="tab-content active">
+      <div class="section-heading">Mini-Project Strategy (SE/TE)</div>
+      <div class="tactic-grid">
+        <div class="tactic">
+          <div class="tactic-label amber">💡 Idea Selection</div>
+          <h4>Pick a Problem, Not a Technology</h4>
+          <p>Start with a real problem (college, community, hostel, etc.). Then choose tech stack. This makes your project meaningful and easier to explain during evaluations.</p>
+        </div>
+        <div class="tactic">
+          <div class="tactic-label amber">👥 Team Division</div>
+          <h4>Assign Clear Module Ownership</h4>
+          <p>Divide the project into modules (frontend, backend, database, testing). Each member owns one module end-to-end. Avoid "we all did everything" — evaluators ask individual questions.</p>
+        </div>
+        <div class="tactic">
+          <div class="tactic-label amber">📅 Milestone Planning</div>
+          <h4>Set Weekly Milestones</h4>
+          <p>Plan: Week 1–2 (requirement + design), Week 3–6 (development), Week 7–8 (testing + report), Week 9 (presentation prep). Hit each milestone — project review dates are fixed.</p>
+        </div>
+        <div class="tactic">
+          <div class="tactic-label amber">🎯 Working Demo First</div>
+          <h4>Prioritise a Working Core</h4>
+          <p>Build the minimum viable product (MVP) first. A partially working project with a good demo scores far better than an ambitious project that crashes during evaluation.</p>
+        </div>
+      </div>
+      <div class="alert-box amber">
+        <span class="alert-icon">💡</span>
+        <span class="alert-text"><strong>Pro Move:</strong> Add one AI/ML component to your mini-project (even a simple recommendation or prediction feature). This aligns with NEP 2020's AI integration mandate and impresses evaluators significantly.</span>
+      </div>
+    </div>
+
+    <div id="proj-major" class="tab-content">
+      <div class="section-heading">BE Major Project Timeline</div>
+      <div class="exam-timeline">
+        <div class="timeline-block">
+          <h5>BE Sem 7 — Phase 1</h5>
+          <p>Problem identification, literature survey (10+ papers), SRS document, architecture design, Phase 1 review presentation.</p>
+          <div class="progress-bar"><div class="progress-fill amber" style="width:25%"></div></div>
+          <div class="timeline-pct">Project: 25%</div>
+        </div>
+        <div class="timeline-block">
+          <h5>BE Sem 7 — Phase 2</h5>
+          <p>Module development, initial testing, mid-project review, updated report submission.</p>
+          <div class="progress-bar"><div class="progress-fill amber" style="width:55%"></div></div>
+          <div class="timeline-pct">Project: 55%</div>
+        </div>
+        <div class="timeline-block">
+          <h5>BE Sem 8 — Phase 3</h5>
+          <p>Complete integration, performance testing, result analysis, paper writing (optional), pre-final review.</p>
+          <div class="progress-bar"><div class="progress-fill amber" style="width:80%"></div></div>
+          <div class="timeline-pct">Project: 80%</div>
+        </div>
+        <div class="timeline-block">
+          <h5>BE Sem 8 — Final</h5>
+          <p>Final demo, project defense, complete report submission, publication attempt.</p>
+          <div class="progress-bar"><div class="progress-fill emerald" style="width:100%"></div></div>
+          <div class="timeline-pct">Project: 100%</div>
+        </div>
+      </div>
+      <div class="tactic-grid">
+        <div class="tactic">
+          <div class="tactic-label amber">📰 Publication Goal</div>
+          <h4>Target a Conference Paper</h4>
+          <p>Aim to publish in a SCOPUS/UGC-indexed conference (IEEE, Springer). Even a submission attempt demonstrates research aptitude and earns bonus marks in many colleges.</p>
+        </div>
+        <div class="tactic">
+          <div class="tactic-label amber">🎓 Guide Meetings</div>
+          <h4>Meet Guide Bi-Weekly</h4>
+          <p>Regular guide meetings prevent last-minute disasters. Come prepared with specific progress points and questions — not "we're working on it." Document every meeting briefly.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="proj-report" class="tab-content">
+      <div class="section-heading">Project Report Essentials</div>
+      <div class="checklist">
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div><strong>Title, Abstract, Keywords (Chapter 1 equivalent)</strong><p>Abstract must be ≤250 words and cover: problem, approach, technology, results. Keywords help indexing.</p></div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div><strong>Literature Review / Related Work (min 8-10 papers)</strong><p>Review recent papers (2019–2024) from IEEE Xplore, Springer, or Scholar. Cite with proper format (IEEE style).</p></div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div><strong>System Architecture Diagram</strong><p>Must include: data flow, component interaction, and technology labels. Clear diagrams = examiner confidence.</p></div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div><strong>Implementation Screenshots with Explanation</strong><p>Every screenshot needs a 2–3 line explanation below it. Don't just dump screenshots.</p></div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div><strong>Result Analysis with Metrics</strong><p>Include tables, graphs, accuracy/performance numbers. Quantitative results are what separate average and excellent projects.</p></div>
+        </div>
+        <div class="check-item">
+          <div class="check-box" onclick="toggleCheck(this)"></div>
+          <div><strong>Conclusion and Future Scope</strong><p>Be honest about limitations. Future scope shows you understand the bigger picture beyond your current implementation.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SEMINAR ═══════════════════ -->
+<div id="panel-seminar" class="strategy-panel">
+  <div class="strategy-header">
+    <div class="strategy-header-icon violet">🎤</div>
+    <div class="strategy-header-text">
+      <h2>Research Seminar</h2>
+      <p>TE/BE semester seminar subject — literature survey, presentation skills, and ability to communicate technical research clearly.</p>
+    </div>
+  </div>
+  <div class="strategy-body">
+    <div class="tip-badge">⚡ 25 marks Internal · 25 marks ESE Presentation</div>
+
+    <div class="section-heading">Seminar Success Strategy</div>
+    <div class="tactic-grid">
+      <div class="tactic">
+        <div class="tactic-label violet">🔍 Topic Selection</div>
+        <h4>Choose an Emerging, Specific Topic</h4>
+        <p>Avoid broad topics like "Artificial Intelligence." Pick something focused: "Federated Learning for Healthcare Privacy" or "BERT Models for Sentiment Analysis in Marathi." Specificity = credibility.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label violet">📚 Literature Survey</div>
+        <h4>Minimum 10 Papers, Recent</h4>
+        <p>Use Google Scholar, IEEE Xplore, Semantic Scholar. Focus on papers from 2020–2024. Read abstract + introduction + conclusion first. Organise papers by theme/method in a comparison table.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label violet">🖥️ Presentation Design</div>
+        <h4>Structure Beats Decoration</h4>
+        <p>Use the structure: Problem → Why it Matters → What Others Did → Gap → Your Proposed Approach → Timeline. Each slide = one idea. Use diagrams > bullets. 15–20 slides for 15 minutes.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label violet">🎙️ Delivery Practice</div>
+        <h4>Rehearse 3 Full Times Aloud</h4>
+        <p>Present to a mirror, then to a friend, then as a timed dry run. Record yourself once — watching your own presentation reveals every filler word and nervous habit.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label violet">❓ Q&A Preparation</div>
+        <h4>Anticipate 10 Questions</h4>
+        <p>After each seminar, examiners ask 3–5 questions. Prepare answers for: "What's the novelty?", "What are the limitations?", "How does this compare to Method X?", "What are future directions?"</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label violet">📄 Seminar Report</div>
+        <h4>Detailed Report ≠ Slides</h4>
+        <p>Your written report should be 20–30 pages with full literature review, extended theory, and references. Don't just convert slides to text — add depth in the report that the presentation couldn't cover.</p>
+      </div>
+    </div>
+
+    <div class="score-formula">
+      <div class="formula-title">📊 Seminar Evaluation Criteria</div>
+      <div class="formula-row">
+        <span class="formula-pill violet">Content Quality (10)</span>
+        <span class="formula-op">+</span>
+        <span class="formula-pill violet">Presentation Delivery (8)</span>
+        <span class="formula-op">+</span>
+        <span class="formula-pill amber">Q&A Response (7)</span>
+      </div>
+      <p class="formula-note">💡 Content quality includes depth of literature review and clarity of problem definition. Delivery is judged on confidence, time management, and visual aids. Q&A is where most marks are won or lost — prepare rigorously.</p>
+    </div>
+
+    <div class="alert-box violet">
+      <span class="alert-icon">🎯</span>
+      <span class="alert-text"><strong>Score Higher:</strong> Open your seminar with a compelling real-world statistic or problem scenario. Examiners sit through 20+ seminars — one that starts with impact is remembered. End with your specific proposed solution, not a generic "future work."</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ INTERNSHIP ═══════════════════ -->
+<div id="panel-internship" class="strategy-panel">
+  <div class="strategy-header">
+    <div class="strategy-header-icon rose">🏢</div>
+    <div class="strategy-header-text">
+      <h2>Internship</h2>
+      <p>Mandatory industry internship in TE/BE — securing placement, performing well, and converting the experience into marks + career value.</p>
+    </div>
+  </div>
+  <div class="strategy-body">
+    <div class="tip-badge">⚡ 50 marks ESE · Certificate + Report Required</div>
+
+    <div class="tactic-grid">
+      <div class="tactic">
+        <div class="tactic-label rose">🎯 Securing the Internship</div>
+        <h4>Start 3 Months Before Semester</h4>
+        <p>Apply to startups (easier entry), college connections, LinkedIn, and internshala.com. Tailor each application. Even an unpaid internship with real work is better than a fake certificate.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label rose">💼 On-the-Job Performance</div>
+        <h4>Deliver One Visible Outcome</h4>
+        <p>Identify one concrete deliverable you will complete (a feature, a module, a report). Having a tangible output makes your report richer and impresses both the company and your college evaluators.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label rose">📝 Weekly Log</div>
+        <h4>Maintain a Daily Work Journal</h4>
+        <p>Note what you worked on each day during the internship. This becomes the raw material for your internship report and helps you write accurate, detailed descriptions during report writing.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label rose">📋 Internship Report</div>
+        <h4>Report Must Reflect Real Work</h4>
+        <p>Include: company overview (brief), your role, technologies used, tasks completed with screenshots/outputs, learnings, and reflection. Minimum 20 pages. Avoid copy-paste from company website.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label rose">📜 Documentation</div>
+        <h4>Collect Everything</h4>
+        <p>Obtain: offer letter, completion certificate (on company letterhead with seal), supervisor signature on report, and if possible — a recommendation letter. All are needed for evaluation.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label rose">🔗 Network Actively</div>
+        <h4>LinkedIn + GitHub During Internship</h4>
+        <p>Post about your internship on LinkedIn weekly. Commit code to GitHub (unless NDA prohibits). This builds a visible track record that supports placement interviews after graduation.</p>
+      </div>
+    </div>
+
+    <div class="section-heading">Internship Evaluation Checklist</div>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div><strong>Company offer letter + completion certificate collected</strong><p>Both documents are mandatory for evaluation submission. Keep digital and physical copies.</p></div>
+      </div>
+      <div class="check-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div><strong>Internship report (min 20 pages) completed and bound</strong><p>Format as per college guidelines. Include all mandatory chapters: Introduction, Work Done, Learnings, Conclusion.</p></div>
+      </div>
+      <div class="check-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div><strong>Supervisor/mentor feedback form filled and signed</strong><p>Some colleges require a feedback form from the industry mentor. Arrange this before the internship ends.</p></div>
+      </div>
+      <div class="check-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div><strong>Prepared to present your work in viva/presentation</strong><p>Be ready to explain: what you built, what technologies you used, what you learned, and what you'd do differently.</p></div>
+      </div>
+    </div>
+
+    <div class="alert-box rose">
+      <span class="alert-icon">🌟</span>
+      <span class="alert-text"><strong>Career Boost:</strong> Ask your internship supervisor for a specific project to own, not just support tasks. A project that appears in your GitHub + LinkedIn + resume creates a story that carries you through campus and off-campus placements.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MOE ═══════════════════ -->
+<div id="panel-moe" class="strategy-panel">
+  <div class="strategy-header">
+    <div class="strategy-header-icon amber">📊</div>
+    <div class="strategy-header-text">
+      <h2>Management, Economics & NEP Subjects</h2>
+      <p>Engineering Economics, Management (IPR, Entrepreneurship, Project Management) — NEP 2020 mandated, holistic education subjects with theory + case study pattern.</p>
+    </div>
+  </div>
+  <div class="strategy-body">
+    <div class="tip-badge">⚡ NEP 2020 · 70 ESE · 30 ISE</div>
+
+    <div class="section-heading">Strategy for Non-Technical Subjects</div>
+    <div class="tactic-grid">
+      <div class="tactic">
+        <div class="tactic-label amber">📖 Reading Strategy</div>
+        <h4>Read Once, Outline Twice</h4>
+        <p>These subjects are heavy on definitions and concepts. Read a chapter once for understanding, then outline the key points on paper. On a third pass, convert to answer-ready notes.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label amber">📰 Current Affairs Link</div>
+        <h4>Connect Theory to Real Examples</h4>
+        <p>For Economics: use RBI rates, startup funding examples, Make in India. For Management: reference Indian companies (TCS, Infosys, Zomato). Real examples score significantly better than textbook-only answers.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label amber">📝 Case Study Preparation</div>
+        <h4>Prepare 5 Case Studies in Advance</h4>
+        <p>ESE often includes case study-based questions. Prepare 5 ready-to-use IT industry cases covering: project failure (lessons), startup success, IPR violation, economic policy impact, and supply-demand scenarios.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label amber">🔢 Formulae Sheet</div>
+        <h4>One-Page Formula Cheat (for Study)</h4>
+        <p>For Engineering Economics: NPV, IRR, Payback Period, BEP, depreciation formulae — compile on one page. Solve minimum 10 numerical from PYQs for each type.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label amber">🖊️ Answer Framing</div>
+        <h4>Use SPPU-Preferred Answer Format</h4>
+        <p>For management theory questions: Definition → 4–5 key points with subheadings → 1 diagram or table → example → conclusion. This structure works for almost every 10-mark question in these subjects.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label amber">⏱️ Less Time, More Output</div>
+        <h4>Study Smarter, Not Longer</h4>
+        <p>These subjects need 30–40% of the time you'd give a core subject. Use 2-week intensive revision before ESE rather than spreading study across the semester. PYQ analysis shows predictable question patterns.</p>
+      </div>
+    </div>
+
+    <div class="section-heading">High-Weightage Topics by NEP Subject</div>
+    <table class="marks-table">
+      <thead>
+        <tr><th>Subject</th><th>Must-Cover Topics</th><th>Expected Marks</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Engineering Economics</td><td>Time Value of Money, BEP, NPV/IRR, Depreciation Methods</td><td>40–50 marks ESE</td></tr>
+        <tr class="highlight"><td>Management (IPR)</td><td>Patents, Copyrights, Trademarks, Indian IP Laws, Case Studies</td><td>30–35 marks ESE</td></tr>
+        <tr><td>Entrepreneurship</td><td>Business Plan, Startup Ecosystem, Funding Stages, Lean Canvas</td><td>30–35 marks ESE</td></tr>
+        <tr class="highlight"><td>Project Management</td><td>SDLC, WBS, Gantt/PERT/CPM, Risk Management, Agile/Scrum</td><td>40 marks ESE</td></tr>
+        <tr><td>Professional Ethics</td><td>IEEE Code of Ethics, Whistleblowing, Cyber Ethics, Case Studies</td><td>Full coverage needed</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert-box amber">
+      <span class="alert-icon">⚡</span>
+      <span class="alert-text"><strong>Scoring Secret:</strong> Management and Economics ESE papers are much more predictable than CS subjects. Solving the last 5 years' papers reveals that 60–70% of questions are repeated or slightly modified. Prioritise PYQs for these subjects above everything else.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ ENVIRONMENT ═══════════════════ -->
+<div id="panel-environment" class="strategy-panel">
+  <div class="strategy-header">
+    <div class="strategy-header-icon emerald">🌿</div>
+    <div class="strategy-header-text">
+      <h2>Environment, Society & Other NEP Subjects</h2>
+      <p>Environmental Studies, Universal Human Values, Constitution of India, Disaster Management — awareness-based subjects that are often underestimated but carry full credit.</p>
+    </div>
+  </div>
+  <div class="strategy-body">
+    <div class="tip-badge">⚡ NEP 2020 Audit / 100 Mark Subjects</div>
+
+    <div class="section-heading">Strategy for Awareness-Based Subjects</div>
+    <div class="tactic-grid">
+      <div class="tactic">
+        <div class="tactic-label emerald">🌍 Real-World Connection</div>
+        <h4>Connect to Current Events</h4>
+        <p>For Environmental Studies: reference COP28, India's renewable energy targets, Pune's pollution data. Answers that reference current national/global context receive significantly higher marks.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label emerald">📖 NCERT-Style Reading</div>
+        <h4>Read Like a Story, Not a Textbook</h4>
+        <p>These subjects are written in accessible language. Read the full chapter once, enjoy it — then on second pass mark key terms and statistics. Rote memorisation is counterproductive here.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label emerald">📝 Short-Answer Bank</div>
+        <h4>Prepare 30 Short Answers</h4>
+        <p>SPPU exam for these subjects often has short 2-mark and 5-mark questions. Prepare 30 crisp short answers covering all units — this covers most of the exam and can be prepared in 2 days.</p>
+      </div>
+      <div class="tactic">
+        <div class="tactic-label emerald">🎯 Internal Activities</div>
+        <h4>Participate Actively in Assignments</h4>
+        <p>These subjects often have field activities, surveys, or awareness assignments for internals. Participate genuinely — they're low-effort and high-marks. Plus, they're genuinely informative for life.</p>
+      </div>
+    </div>
+
+    <div class="alert-box emerald">
+      <span class="alert-icon">🌱</span>
+      <span class="alert-text"><strong>Perspective:</strong> NEP 2020 mandates these subjects to build whole-person development. Treat them as enriching, not burdensome. The leadership, ethics, and sustainability perspectives you gain here are increasingly valued by tech employers — especially at product companies and NGO-tech ventures.</span>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+  // ─── Category navigation ───
+  function showCategory(name, navEl) {
+    // Hide all panels
+    document.querySelectorAll('.strategy-panel').forEach(p => p.classList.remove('active'));
+    // Show target panel
+    const panel = document.getElementById('panel-' + name);
+    if (panel) panel.classList.add('active');
+
+    // Update nav items
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (navEl && navEl.classList && navEl.classList.contains('nav-item')) {
+      navEl.classList.add('active');
+    }
+  }
+
+  // ─── Tab switching ───
+  function switchTab(btn, tabId) {
+    const panel = btn.closest('.strategy-body');
+    if (!panel) return;
+    // Deactivate all tab buttons in this section
+    panel.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    // Deactivate all tab contents
+    panel.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    const target = document.getElementById(tabId);
+    if (target) target.classList.add('active');
+  }
+
+  // ─── Checkbox toggle ───
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const textEl = el.nextElementSibling;
+    if (textEl) {
+      textEl.style.opacity = el.classList.contains('checked') ? '0.5' : '1';
+      textEl.style.textDecoration = el.classList.contains('checked') ? 'line-through' : 'none';
+    }
+  }
+
+  // ─── Semester filter (visual only) ───
+  function filterSem(el, sem) {
+    document.querySelectorAll('.sem-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    // Could expand this to show/hide semester-specific content
+  }
+
+  // ─── Animate progress bars on panel show ───
+  function animateBars() {
+    document.querySelectorAll('.progress-fill').forEach(bar => {
+      const w = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => { bar.style.width = w; }, 100);
+    });
+  }
+
+  // Trigger bar animation on load
+  setTimeout(animateBars, 300);
+</script>
+</body>
+</html>
